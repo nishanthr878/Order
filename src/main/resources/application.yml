@@ -1,0 +1,21 @@
+server:
+  port: 8081
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:29092
+    producer:
+      acks: all                   # strongest durability
+      retries: 10
+      linger-ms: 10               # small batching for throughput
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        enable.idempotence: true  # idempotent producer
+        max.in.flight.requests.per.connection: 5
+    template:
+      default-topic: orders.v1
+
+app:
+  topics:
+    orders: orders.v1
